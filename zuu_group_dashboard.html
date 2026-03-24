@@ -1,0 +1,1308 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=DM+Mono:wght@400;500&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --blue-50:#EFF6FF;--blue-100:#DBEAFE;--blue-200:#BFDBFE;--blue-400:#60A5FA;--blue-500:#3B82F6;--blue-600:#2563EB;--blue-700:#1D4ED8;--blue-800:#1E40AF;--blue-900:#1E3A8A;
+    --gray-50:#F9FAFB;--gray-100:#F3F4F6;--gray-200:#E5E7EB;--gray-300:#D1D5DB;--gray-400:#9CA3AF;--gray-500:#6B7280;--gray-600:#4B5563;--gray-700:#374151;--gray-800:#1F2937;--gray-900:#111827;
+    --green-50:#F0FDF4;--green-100:#DCFCE7;--green-500:#22C55E;--green-600:#16A34A;--green-700:#15803D;
+    --yellow-50:#FEFCE8;--yellow-100:#FEF9C3;--yellow-500:#EAB308;--yellow-600:#CA8A04;--yellow-700:#A16207;
+    --red-50:#FEF2F2;--red-100:#FEE2E2;--red-500:#EF4444;--red-600:#DC2626;--red-700:#B91C1C;
+    --orange-50:#FFF7ED;--orange-100:#FFEDD5;--orange-500:#F97316;--orange-600:#EA580C;
+    --purple-50:#FAF5FF;--purple-100:#F3E8FF;--purple-500:#A855F7;--purple-600:#9333EA;
+    --sidebar-w:220px;--sidebar-collapsed:60px;--top-h:56px;
+    --font:'DM Sans',system-ui,sans-serif;--mono:'DM Mono',monospace;
+  }
+  body{font-family:var(--font);font-size:14px;color:var(--gray-800);background:var(--gray-50);line-height:1.5}
+  /* APP SHELL */
+  #app{display:flex;flex-direction:column;height:600px;overflow:hidden}
+  #top-nav{height:var(--top-h);background:#fff;border-bottom:1px solid var(--gray-200);display:flex;align-items:center;padding:0 16px;gap:12px;position:relative;z-index:100;flex-shrink:0}
+  #main-area{display:flex;flex:1;overflow:hidden}
+  #sidebar{width:var(--sidebar-w);background:#fff;border-right:1px solid var(--gray-200);display:flex;flex-direction:column;transition:width 0.2s;overflow:hidden;flex-shrink:0}
+  #sidebar.collapsed{width:var(--sidebar-collapsed)}
+  #content{flex:1;overflow-y:auto;padding:24px;background:var(--gray-50)}
+  /* LOGIN */
+  #login-screen{display:flex;align-items:center;justify-content:center;height:600px;background:linear-gradient(135deg,#EFF6FF 0%,#DBEAFE 50%,#EFF6FF 100%)}
+  .login-card{background:#fff;border-radius:16px;padding:40px;width:380px;box-shadow:0 4px 24px rgba(37,99,235,0.12),0 1px 4px rgba(0,0,0,0.06)}
+  /* TYPOGRAPHY */
+  h1{font-size:22px;font-weight:600;color:var(--gray-900)}
+  h2{font-size:18px;font-weight:600;color:var(--gray-900)}
+  h3{font-size:15px;font-weight:600;color:var(--gray-800)}
+  /* INPUTS */
+  input[type=text],input[type=email],input[type=password],input[type=number],select,textarea{
+    width:100%;padding:8px 12px;border:1px solid var(--gray-300);border-radius:8px;font-family:var(--font);font-size:14px;color:var(--gray-800);background:#fff;outline:none;transition:border-color 0.15s}
+  input:focus,select:focus,textarea:focus{border-color:var(--blue-500);box-shadow:0 0 0 3px rgba(59,130,246,0.1)}
+  /* BUTTONS */
+  .btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:8px;font-family:var(--font);font-size:13px;font-weight:500;cursor:pointer;border:none;transition:all 0.15s;white-space:nowrap}
+  .btn-primary{background:var(--blue-600);color:#fff}.btn-primary:hover{background:var(--blue-700)}
+  .btn-secondary{background:#fff;color:var(--gray-700);border:1px solid var(--gray-300)}.btn-secondary:hover{background:var(--gray-50)}
+  .btn-danger{background:var(--red-600);color:#fff}.btn-danger:hover{background:var(--red-700)}
+  .btn-success{background:var(--green-600);color:#fff}.btn-success:hover{background:var(--green-700)}
+  .btn-sm{padding:5px 10px;font-size:12px}
+  .btn-icon{padding:6px;border-radius:6px;background:transparent;border:1px solid var(--gray-200);color:var(--gray-600);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:all 0.15s}
+  .btn-icon:hover{background:var(--gray-100);border-color:var(--gray-300)}
+  /* CARDS */
+  .card{background:#fff;border-radius:12px;border:1px solid var(--gray-200);padding:20px}
+  .stat-card{background:#fff;border-radius:12px;border:1px solid var(--gray-200);padding:20px;display:flex;flex-direction:column;gap:8px}
+  .stat-card .label{font-size:12px;font-weight:500;color:var(--gray-500);text-transform:uppercase;letter-spacing:0.5px}
+  .stat-card .value{font-size:28px;font-weight:600;color:var(--gray-900)}
+  .stat-card .change{font-size:12px;font-weight:500}
+  .stat-card .icon-wrap{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center}
+  /* BADGES */
+  .badge{display:inline-flex;align-items:center;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:600;letter-spacing:0.3px}
+  .badge-draft{background:var(--gray-100);color:var(--gray-600)}
+  .badge-pending{background:var(--yellow-100);color:var(--yellow-700)}
+  .badge-approved{background:var(--green-100);color:var(--green-700)}
+  .badge-rejected{background:var(--red-100);color:var(--red-700)}
+  .badge-active{background:var(--green-100);color:var(--green-700)}
+  .badge-inactive{background:var(--gray-100);color:var(--gray-600)}
+  .badge-instock{background:var(--green-100);color:var(--green-700)}
+  .badge-lowstock{background:var(--yellow-100);color:var(--yellow-700)}
+  .badge-outstock{background:var(--red-100);color:var(--red-700)}
+  .badge-processing{background:var(--blue-100);color:var(--blue-700)}
+  .badge-completed{background:var(--green-100);color:var(--green-700)}
+  .badge-cancelled{background:var(--red-100);color:var(--red-700)}
+  .badge-sales{background:var(--blue-100);color:var(--blue-700)}
+  .badge-manager{background:var(--purple-100);color:var(--purple-600)}
+  .badge-executive{background:var(--orange-100);color:var(--orange-600)}
+  .badge-admin{background:var(--gray-800);color:#fff}
+  /* TABLES */
+  .table-wrap{overflow-x:auto}
+  table{width:100%;border-collapse:collapse}
+  th{padding:10px 14px;text-align:left;font-size:11px;font-weight:600;color:var(--gray-500);text-transform:uppercase;letter-spacing:0.5px;border-bottom:1px solid var(--gray-200);white-space:nowrap}
+  td{padding:12px 14px;border-bottom:1px solid var(--gray-100);font-size:13px;color:var(--gray-700)}
+  tr:hover td{background:var(--gray-50)}
+  tr:last-child td{border-bottom:none}
+  /* SIDEBAR */
+  .nav-item{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:8px;cursor:pointer;color:var(--gray-600);font-size:13px;font-weight:500;transition:all 0.15s;white-space:nowrap;overflow:hidden}
+  .nav-item:hover{background:var(--gray-100);color:var(--gray-900)}
+  .nav-item.active{background:var(--blue-50);color:var(--blue-700)}
+  .nav-item svg{flex-shrink:0}
+  /* TABS */
+  .tabs{display:flex;gap:4px;border-bottom:2px solid var(--gray-200);margin-bottom:24px}
+  .tab{padding:10px 16px;border:none;background:none;font-family:var(--font);font-size:14px;font-weight:500;color:var(--gray-500);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;transition:all 0.15s}
+  .tab.active{color:var(--blue-600);border-bottom-color:var(--blue-600)}
+  .tab:hover:not(.active){color:var(--gray-700)}
+  /* MODAL */
+  .modal-overlay{position:absolute;inset:0;background:rgba(0,0,0,0.45);display:flex;align-items:center;justify-content:center;z-index:1000}
+  .modal{background:#fff;border-radius:16px;padding:28px;width:480px;max-width:95%;max-height:90%;overflow-y:auto}
+  .modal-sm{width:380px}
+  .modal-lg{width:580px}
+  .modal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+  /* SEARCH */
+  .search-wrap{position:relative;flex:1;max-width:300px}
+  .search-wrap input{padding-left:36px}
+  .search-icon{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--gray-400)}
+  /* FORM */
+  .form-row{margin-bottom:16px}
+  .form-label{display:block;font-size:12px;font-weight:600;color:var(--gray-600);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.4px}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  /* CHART */
+  .chart-bar{background:var(--blue-500);border-radius:4px 4px 0 0;transition:all 0.3s}
+  .chart-bar:hover{background:var(--blue-600)}
+  /* AVATAR */
+  .avatar{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;flex-shrink:0}
+  /* TIMELINE */
+  .timeline-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--gray-100)}
+  .timeline-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:5px}
+  /* PAGINATION */
+  .pagination{display:flex;align-items:center;gap:4px}
+  .page-btn{width:32px;height:32px;border-radius:6px;border:1px solid var(--gray-200);background:#fff;cursor:pointer;font-size:13px;display:flex;align-items:center;justify-content:center;color:var(--gray-600)}
+  .page-btn.active{background:var(--blue-600);border-color:var(--blue-600);color:#fff}
+  .page-btn:hover:not(.active){background:var(--gray-50)}
+  /* APPROVAL CARD */
+  .approval-card{background:#fff;border-radius:12px;border:1px solid var(--gray-200);padding:20px;margin-bottom:16px}
+  /* REPORT FILTER */
+  .filter-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:20px}
+  /* SCROLLBAR */
+  #content::-webkit-scrollbar{width:6px}
+  #content::-webkit-scrollbar-track{background:transparent}
+  #content::-webkit-scrollbar-thumb{background:var(--gray-300);border-radius:3px}
+  /* GRID */
+  .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .flex{display:flex}.items-center{align-items:center}.justify-between{justify-content:space-between}
+  .gap-8{gap:8px}.gap-12{gap:12px}.gap-16{gap:16px}
+  .mt-4{margin-top:4px}.mt-8{margin-top:8px}.mt-16{margin-top:16px}.mt-24{margin-top:24px}
+  .mb-4{margin-bottom:4px}.mb-8{margin-bottom:8px}.mb-16{margin-bottom:16px}.mb-24{margin-bottom:24px}
+  .text-sm{font-size:12px}.text-xs{font-size:11px}.text-muted{color:var(--gray-500)}.font-medium{font-weight:500}.font-semibold{font-weight:600}
+  .text-right{text-align:right}.text-center{text-align:center}
+  .truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  /* DONUT */
+  .donut-legend-item{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--gray-600);margin-bottom:8px}
+  .donut-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+  /* APPROVAL ACTIONS */
+  .action-row{display:flex;gap:8px;margin-top:12px}
+  /* NOTIFICATION */
+  .notif{position:absolute;top:12px;right:16px;background:var(--green-600);color:#fff;padding:10px 18px;border-radius:8px;font-size:13px;font-weight:500;z-index:2000;display:none;box-shadow:0 4px 16px rgba(22,163,74,0.3)}
+  .notif.show{display:block;animation:fadeIn 0.2s}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+  /* ROLE SELECTOR */
+  .role-btn{padding:6px 12px;border-radius:6px;border:1px solid var(--gray-300);background:#fff;font-size:12px;font-weight:500;cursor:pointer;color:var(--gray-700);transition:all 0.15s}
+  .role-btn.active{background:var(--blue-600);border-color:var(--blue-600);color:#fff}
+  /* EMPTY STATE */
+  .empty-state{text-align:center;padding:48px;color:var(--gray-400)}
+  .empty-state svg{margin:0 auto 12px;display:block;opacity:0.5}
+  /* PRODUCT IMAGE */
+  .product-thumb{width:36px;height:36px;border-radius:8px;object-fit:cover;background:var(--gray-100);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+</style>
+
+<div id="app">
+  <!-- NOTIFICATION -->
+  <div class="notif" id="notif"></div>
+
+  <!-- LOGIN SCREEN -->
+  <div id="login-screen">
+    <div class="login-card">
+      <!-- Logo -->
+      <div style="text-align:center;margin-bottom:28px">
+        <div style="width:56px;height:56px;background:var(--blue-600);border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px">
+          <svg width="28" height="28" fill="none" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h2 style="font-size:20px;font-weight:700;color:var(--gray-900)">ZUU GROUP</h2>
+        <p style="font-size:13px;color:var(--gray-500);margin-top:4px">Quotation & Order Management System</p>
+      </div>
+      <div class="form-row">
+        <label class="form-label">Email</label>
+        <input type="email" id="login-email" value="admin@zuugroup.co.th" placeholder="your@email.com">
+      </div>
+      <div class="form-row">
+        <label class="form-label">Password</label>
+        <input type="password" id="login-password" value="password" placeholder="••••••••">
+      </div>
+      <div style="margin-bottom:20px">
+        <label class="form-label">Login as</label>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="role-btn active" onclick="selectRole('admin',this)">Admin</button>
+          <button class="role-btn" onclick="selectRole('manager',this)">Manager</button>
+          <button class="role-btn" onclick="selectRole('sales',this)">Sales</button>
+          <button class="role-btn" onclick="selectRole('executive',this)">Executive</button>
+        </div>
+      </div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;padding:11px" onclick="doLogin()">
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4M10 17l5-5-5-5M15 12H3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Sign In
+      </button>
+      <p style="text-align:center;font-size:12px;color:var(--gray-400);margin-top:16px">Demo: Select role above then click Sign In</p>
+    </div>
+  </div>
+
+  <!-- MAIN APP (hidden until login) -->
+  <div id="main-app" style="display:none;flex-direction:column;flex:1;overflow:hidden">
+    <!-- TOP NAV -->
+    <div id="top-nav">
+      <button class="btn-icon" onclick="toggleSidebar()" title="Toggle sidebar">
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path d="M3 12h18M3 6h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <div style="width:32px;height:32px;background:var(--blue-600);border-radius:8px;display:flex;align-items:center;justify-content:center">
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <span style="font-size:15px;font-weight:700;color:var(--gray-900)">ZUU GROUP</span>
+      <div style="flex:1"></div>
+      <!-- Search -->
+      <div class="search-wrap" style="max-width:240px">
+        <span class="search-icon"><svg width="14" height="14" fill="none" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/><path d="m21 21-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <input type="text" placeholder="Search..." style="width:240px">
+      </div>
+      <!-- Notifications -->
+      <button class="btn-icon" style="position:relative">
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6 6 0 10-12 0v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span style="position:absolute;top:2px;right:2px;width:8px;height:8px;background:var(--red-500);border-radius:50%;border:2px solid #fff"></span>
+      </button>
+      <!-- User -->
+      <div style="display:flex;align-items:center;gap:8px;padding:4px 8px;border-radius:8px;cursor:pointer;border:1px solid var(--gray-200)" onclick="doLogout()">
+        <div class="avatar" style="background:var(--blue-100);color:var(--blue-700)" id="user-avatar">A</div>
+        <div>
+          <p style="font-size:13px;font-weight:600;line-height:1.2" id="user-name">Admin User</p>
+          <p style="font-size:11px;color:var(--gray-500)" id="user-role-label">Administrator</p>
+        </div>
+        <svg width="14" height="14" fill="none" viewBox="0 0 24 24" style="color:var(--gray-400)"><path d="M19 9l-7 7-7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+
+    <!-- MAIN AREA -->
+    <div id="main-area">
+      <!-- SIDEBAR -->
+      <div id="sidebar">
+        <div style="padding:12px 8px;flex:1;overflow-y:auto;overflow-x:hidden">
+          <div id="nav-menu"></div>
+        </div>
+        <div style="padding:8px;border-top:1px solid var(--gray-100)">
+          <div class="nav-item" onclick="doLogout()">
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Logout</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTENT -->
+      <div id="content">
+        <div id="page-content"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="modal-overlay" style="display:none" onclick="if(event.target===this)closeModal()">
+    <div class="modal" id="modal-box" onclick="event.stopPropagation()">
+      <div id="modal-content"></div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/recharts@2.12.7/umd/Recharts.min.js"></script>
+<script>
+// ============ STATE ============
+var currentRole = 'admin';
+var currentPage = 'dashboard';
+var sidebarCollapsed = false;
+var currentUser = null;
+
+// ============ MOCK DATA ============
+var customers = [
+  {id:1,name:'Somchai Jaidee',email:'somchai@thaitech.co.th',phone:'081-234-5678',company:'Thai Tech Co., Ltd.',status:'active'},
+  {id:2,name:'Napak Suksawat',email:'napak@modernbiz.co.th',phone:'089-876-5432',company:'Modern Biz Group',status:'active'},
+  {id:3,name:'Wanida Promchit',email:'wanida@globalmart.th',phone:'062-345-6789',company:'Global Mart Thailand',status:'active'},
+  {id:4,name:'Kittiphat Moonmee',email:'kittiphat@delta.co.th',phone:'083-456-7890',company:'Delta Industries',status:'inactive'},
+  {id:5,name:'Siriporn Taweewong',email:'siriporn@apexsol.th',phone:'091-567-8901',company:'Apex Solutions',status:'active'},
+  {id:6,name:'Pichit Kaewmala',email:'pichit@thaistar.co.th',phone:'085-678-9012',company:'Thai Star Corp.',status:'active'},
+  {id:7,name:'Rattana Boonnak',email:'rattana@promax.co.th',phone:'087-789-0123',company:'ProMax Limited',status:'inactive'},
+];
+
+var products = [
+  {id:1,name:'Industrial Hydraulic Pump A200',category:'Hydraulics',price:45000,stock:24,emoji:'⚙️'},
+  {id:2,name:'Control Panel Unit CP-500',category:'Electronics',price:28500,stock:8,emoji:'🖥️'},
+  {id:3,name:'Stainless Steel Valve 2"',category:'Valves',price:3200,stock:0,emoji:'🔧'},
+  {id:4,name:'Pressure Sensor PS-100',category:'Sensors',price:6800,stock:45,emoji:'📡'},
+  {id:5,name:'Electric Motor 5HP',category:'Motors',price:18500,stock:3,emoji:'⚡'},
+  {id:6,name:'PVC Pipe Set 4"',category:'Piping',price:1200,stock:120,emoji:'🔩'},
+  {id:7,name:'Digital Flow Meter DFM',category:'Instruments',price:15000,stock:6,emoji:'📊'},
+  {id:8,name:'Air Compressor AC-750',category:'Pneumatics',price:32000,stock:0,emoji:'💨'},
+];
+
+var quotations = [
+  {id:'QT-2024-001',customer:'Thai Tech Co., Ltd.',date:'2024-01-15',status:'approved',total:128500,items:[{product:'Industrial Hydraulic Pump A200',qty:2,price:45000},{product:'Pressure Sensor PS-100',qty:3,price:6800}]},
+  {id:'QT-2024-002',customer:'Modern Biz Group',date:'2024-01-20',status:'pending',total:57000,items:[{product:'Control Panel Unit CP-500',qty:2,price:28500}]},
+  {id:'QT-2024-003',customer:'Global Mart Thailand',date:'2024-01-22',status:'draft',total:32000,items:[{product:'Air Compressor AC-750',qty:1,price:32000}]},
+  {id:'QT-2024-004',customer:'Delta Industries',date:'2024-01-25',status:'rejected',total:15000,items:[{product:'Digital Flow Meter DFM',qty:1,price:15000}]},
+  {id:'QT-2024-005',customer:'Apex Solutions',date:'2024-01-28',status:'approved',total:74000,items:[{product:'Electric Motor 5HP',qty:4,price:18500}]},
+  {id:'QT-2024-006',customer:'Thai Star Corp.',date:'2024-02-01',status:'pending',total:42500,items:[{product:'Digital Flow Meter DFM',qty:2,price:15000},{product:'Stainless Steel Valve 2"',qty:4,price:3200}]},
+];
+
+var orders = [
+  {id:'ORD-2024-001',customer:'Thai Tech Co., Ltd.',date:'2024-01-18',status:'completed',total:128500,quotationId:'QT-2024-001'},
+  {id:'ORD-2024-002',customer:'Apex Solutions',date:'2024-02-03',status:'processing',total:74000,quotationId:'QT-2024-005'},
+  {id:'ORD-2024-003',customer:'Global Mart Thailand',date:'2024-02-05',status:'processing',total:85000,quotationId:null},
+  {id:'ORD-2024-004',customer:'ProMax Limited',date:'2024-02-08',status:'completed',total:45000,quotationId:null},
+  {id:'ORD-2024-005',customer:'Thai Star Corp.',date:'2024-02-10',status:'cancelled',total:28500,quotationId:null},
+];
+
+var users = [
+  {id:1,name:'Thanawat Sriwong',email:'thanawat@zuugroup.co.th',role:'admin',status:'active'},
+  {id:2,name:'Pimchanok Laophan',email:'pimchanok@zuugroup.co.th',role:'manager',status:'active'},
+  {id:3,name:'Natthapong Keawdee',email:'natthapong@zuugroup.co.th',role:'sales',status:'active'},
+  {id:4,name:'Saranya Wuttipat',email:'saranya@zuugroup.co.th',role:'sales',status:'active'},
+  {id:5,name:'Vichai Pornprasit',email:'vichai@zuugroup.co.th',role:'executive',status:'active'},
+  {id:6,name:'Chalida Mahasak',email:'chalida@zuugroup.co.th',role:'sales',status:'inactive'},
+];
+
+var salesData = [
+  {month:'Jan',revenue:485000,orders:12},
+  {month:'Feb',revenue:620000,orders:16},
+  {month:'Mar',revenue:538000,orders:14},
+  {month:'Apr',revenue:712000,orders:19},
+  {month:'May',revenue:695000,orders:18},
+  {month:'Jun',revenue:845000,orders:22},
+];
+
+// ============ HELPERS ============
+function fmt(n){return new Intl.NumberFormat('th-TH').format(n)}
+function fmtBaht(n){return '฿'+fmt(n)}
+function statusBadge(s){
+  var map={draft:'draft',pending:'pending',approved:'approved',rejected:'rejected',active:'active',inactive:'inactive',
+    'In Stock':'instock','Low Stock':'lowstock','Out of Stock':'outstock',processing:'processing',completed:'completed',cancelled:'cancelled',
+    sales:'sales',manager:'manager',executive:'executive',admin:'admin'};
+  var labels={draft:'Draft',pending:'Pending',approved:'Approved',rejected:'Rejected',active:'Active',inactive:'Inactive',
+    'In Stock':'In Stock','Low Stock':'Low Stock','Out of Stock':'Out of Stock',processing:'Processing',completed:'Completed',cancelled:'Cancelled',
+    sales:'Sales',manager:'Manager',executive:'Executive',admin:'Admin'};
+  var cls=map[s]||'draft';
+  return '<span class="badge badge-'+cls+'">'+(labels[s]||s)+'</span>';
+}
+function stockStatus(qty){if(qty===0)return 'Out of Stock';if(qty<=8)return 'Low Stock';return 'In Stock';}
+function getInitials(name){return name.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase();}
+function avatarColors(i){var c=[['#DBEAFE','#1E40AF'],['#F3E8FF','#6B21A8'],['#D1FAE5','#065F46'],['#FEF3C7','#92400E'],['#FCE7F3','#9D174D']];return c[i%c.length];}
+
+function showNotif(msg){
+  var n=document.getElementById('notif');
+  n.textContent=msg; n.classList.add('show');
+  setTimeout(()=>n.classList.remove('show'),2200);
+}
+function openModal(html,size){
+  document.getElementById('modal-content').innerHTML=html;
+  var mb=document.getElementById('modal-box');
+  mb.className='modal'+(size?' modal-'+size:'');
+  document.getElementById('modal-overlay').style.display='flex';
+}
+function closeModal(){document.getElementById('modal-overlay').style.display='none';}
+
+// ============ AUTH ============
+function selectRole(role,btn){
+  currentRole=role;
+  document.querySelectorAll('.role-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function doLogin(){
+  var roleInfo={
+    admin:{name:'Thanawat Sriwong',label:'Administrator',init:'TS'},
+    manager:{name:'Pimchanok Laophan',label:'Manager',init:'PL'},
+    sales:{name:'Natthapong Keawdee',label:'Sales Officer',init:'NK'},
+    executive:{name:'Vichai Pornprasit',label:'Executive',init:'VP'},
+  };
+  currentUser=roleInfo[currentRole];
+  document.getElementById('user-name').textContent=currentUser.name;
+  document.getElementById('user-role-label').textContent=currentUser.label;
+  document.getElementById('user-avatar').textContent=currentUser.init;
+  document.getElementById('login-screen').style.display='none';
+  document.getElementById('main-app').style.display='flex';
+  buildNav();
+  navigate('dashboard');
+}
+
+function doLogout(){
+  document.getElementById('login-screen').style.display='flex';
+  document.getElementById('main-app').style.display='none';
+}
+
+// ============ NAVIGATION ============
+var navItems = [
+  {id:'dashboard',label:'Dashboard',icon:'<path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="9,22 9,12 15,12 15,22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',roles:['admin','manager','sales','executive']},
+  {id:'customers',label:'Customers',icon:'<path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="2"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',roles:['admin','manager','sales']},
+  {id:'products',label:'Products',icon:'<path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',roles:['admin','manager','sales']},
+  {id:'quotations',label:'Quotations',icon:'<path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',roles:['admin','manager','sales']},
+  {id:'approval',label:'Approval',icon:'<path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',roles:['admin','manager']},
+  {id:'orders',label:'Orders',icon:'<path d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',roles:['admin','manager','sales']},
+  {id:'reports',label:'Reports',icon:'<line x1="18" y1="20" x2="18" y2="10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="12" y1="20" x2="12" y2="4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="6" y1="20" x2="6" y2="14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',roles:['admin','manager','executive']},
+  {id:'users',label:'User Management',icon:'<path d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',roles:['admin']},
+];
+
+function buildNav(){
+  var html='<div style="padding:8px 4px 4px;margin-bottom:4px"><p style="font-size:10px;font-weight:700;color:var(--gray-400);letter-spacing:1px;padding:0 8px">MENU</p></div>';
+  navItems.filter(i=>i.roles.includes(currentRole)).forEach(item=>{
+    html+=`<div class="nav-item" id="nav-${item.id}" onclick="navigate('${item.id}')">
+      <svg width="16" height="16" fill="none" viewBox="0 0 24 24">${item.icon}</svg>
+      <span>${item.label}</span>
+    </div>`;
+  });
+  document.getElementById('nav-menu').innerHTML=html;
+}
+
+function navigate(page){
+  currentPage=page;
+  document.querySelectorAll('.nav-item').forEach(el=>el.classList.remove('active'));
+  var el=document.getElementById('nav-'+page);
+  if(el)el.classList.add('active');
+  var pages={
+    dashboard:renderDashboard,customers:renderCustomers,products:renderProducts,
+    quotations:renderQuotations,approval:renderApproval,orders:renderOrders,
+    reports:renderReports,users:renderUsers
+  };
+  if(pages[page])document.getElementById('page-content').innerHTML=pages[page]();
+  drawCharts(page);
+}
+
+function toggleSidebar(){
+  sidebarCollapsed=!sidebarCollapsed;
+  document.getElementById('sidebar').classList.toggle('collapsed',sidebarCollapsed);
+}
+
+// ============ PAGE: DASHBOARD ============
+function renderDashboard(){
+  var pendingCount=quotations.filter(q=>q.status==='pending').length;
+  return `
+  <div class="flex items-center justify-between mb-24">
+    <div>
+      <h1>Dashboard</h1>
+      <p class="text-muted text-sm mt-4">Welcome back, ${currentUser.name}. Here's what's happening today.</p>
+    </div>
+    <div style="display:flex;gap:8px">
+      ${currentRole!=='executive'?'<button class="btn btn-secondary" onclick="navigate(\'quotations\')"><svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> New Quotation</button>':''}
+      ${currentRole!=='executive'?'<button class="btn btn-primary" onclick="navigate(\'orders\')"><svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> New Order</button>':''}
+    </div>
+  </div>
+  <div class="grid-4" style="margin-bottom:24px">
+    <div class="stat-card">
+      <div class="flex items-center justify-between">
+        <span class="label">Total Customers</span>
+        <div class="icon-wrap" style="background:var(--blue-50)"><svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" stroke="var(--blue-600)" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="7" r="4" stroke="var(--blue-600)" stroke-width="2"/></svg></div>
+      </div>
+      <div class="value">${customers.length}</div>
+      <div class="change" style="color:var(--green-600)">↑ 2 new this month</div>
+    </div>
+    <div class="stat-card">
+      <div class="flex items-center justify-between">
+        <span class="label">Total Products</span>
+        <div class="icon-wrap" style="background:var(--purple-50)"><svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" stroke="var(--purple-500)" stroke-width="2" stroke-linecap="round"/></svg></div>
+      </div>
+      <div class="value">${products.length}</div>
+      <div class="change" style="color:var(--gray-400)">Active catalog</div>
+    </div>
+    <div class="stat-card">
+      <div class="flex items-center justify-between">
+        <span class="label">Total Quotations</span>
+        <div class="icon-wrap" style="background:var(--yellow-50)"><svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke="var(--yellow-600)" stroke-width="2" stroke-linecap="round"/></svg></div>
+      </div>
+      <div class="value">${quotations.length}</div>
+      <div class="change" style="color:var(--yellow-600)">⏳ ${pendingCount} pending approval</div>
+    </div>
+    <div class="stat-card">
+      <div class="flex items-center justify-between">
+        <span class="label">Total Orders</span>
+        <div class="icon-wrap" style="background:var(--green-50)"><svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" stroke="var(--green-600)" stroke-width="2" stroke-linecap="round"/></svg></div>
+      </div>
+      <div class="value">${orders.length}</div>
+      <div class="change" style="color:var(--green-600)">↑ 3 this week</div>
+    </div>
+  </div>
+  <div class="grid-2" style="margin-bottom:24px">
+    <div class="card">
+      <h3 style="margin-bottom:16px">Sales Revenue</h3>
+      <div id="chart-revenue" style="height:180px"></div>
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom:16px">Quotation Status</h3>
+      <div style="display:flex;align-items:center;gap:24px">
+        <div id="chart-donut" style="width:120px;height:120px;flex-shrink:0"></div>
+        <div>
+          <div class="donut-legend-item"><div class="donut-dot" style="background:var(--green-500)"></div><span>Approved (${quotations.filter(q=>q.status==='approved').length})</span></div>
+          <div class="donut-legend-item"><div class="donut-dot" style="background:var(--yellow-500)"></div><span>Pending (${quotations.filter(q=>q.status==='pending').length})</span></div>
+          <div class="donut-legend-item"><div class="donut-dot" style="background:var(--gray-400)"></div><span>Draft (${quotations.filter(q=>q.status==='draft').length})</span></div>
+          <div class="donut-legend-item"><div class="donut-dot" style="background:var(--red-500)"></div><span>Rejected (${quotations.filter(q=>q.status==='rejected').length})</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="flex items-center justify-between mb-16">
+      <h3>Recent Quotations</h3>
+      <button class="btn btn-secondary btn-sm" onclick="navigate('quotations')">View all →</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>ID</th><th>Customer</th><th>Date</th><th>Status</th><th>Total</th></tr></thead>
+        <tbody>${quotations.slice(0,5).map(q=>`
+          <tr>
+            <td><span style="font-family:var(--mono);font-size:12px;color:var(--blue-600)">${q.id}</span></td>
+            <td>${q.customer}</td>
+            <td>${q.date}</td>
+            <td>${statusBadge(q.status)}</td>
+            <td class="font-semibold">${fmtBaht(q.total)}</td>
+          </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>
+  </div>`;
+}
+
+// ============ PAGE: CUSTOMERS ============
+function renderCustomers(){
+  return `
+  <div class="flex items-center justify-between mb-24">
+    <h1>Customers</h1>
+    ${currentRole!=='executive'?`<button class="btn btn-primary" onclick="openAddCustomerModal()"><svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Add Customer</button>`:''}
+  </div>
+  <div class="card">
+    <div class="flex items-center gap-12 mb-16">
+      <div class="search-wrap">
+        <span class="search-icon"><svg width="14" height="14" fill="none" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/><path d="m21 21-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <input type="text" placeholder="Search customers..." oninput="filterCustomers(this.value)" id="cust-search">
+      </div>
+      <select style="width:auto">
+        <option>All Status</option>
+        <option>Active</option>
+        <option>Inactive</option>
+      </select>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Customer</th><th>Email</th><th>Phone</th><th>Company</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody id="customers-tbody">${renderCustomerRows(customers)}</tbody>
+      </table>
+    </div>
+    <div class="flex items-center justify-between mt-16">
+      <p class="text-sm text-muted">${customers.length} customers total</p>
+      <div class="pagination">
+        <button class="page-btn active">1</button>
+        <button class="page-btn">2</button>
+        <button class="page-btn">→</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderCustomerRows(list){
+  return list.map((c,i)=>{
+    var col=avatarColors(i);
+    return `<tr>
+      <td><div class="flex items-center gap-8">
+        <div class="avatar" style="background:${col[0]};color:${col[1]}">${getInitials(c.name)}</div>
+        <span class="font-medium">${c.name}</span>
+      </div></td>
+      <td class="text-muted">${c.email}</td>
+      <td>${c.phone}</td>
+      <td>${c.company}</td>
+      <td>${statusBadge(c.status)}</td>
+      <td><div style="display:flex;gap:4px">
+        ${currentRole!=='executive'?`<button class="btn-icon btn-sm" onclick="editCustomer(${c.id})" title="Edit"><svg width="13" height="13" fill="none" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <button class="btn-icon btn-sm" onclick="deleteCustomer(${c.id})" title="Delete" style="color:var(--red-500)"><svg width="13" height="13" fill="none" viewBox="0 0 24 24"><polyline points="3,6 5,6 21,6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M19 6l-1 14H6L5 6M10 11v6M14 11v6M9 6V4h6v2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`:'<span class="text-muted text-xs">View only</span>'}
+      </div></td>
+    </tr>`;
+  }).join('');
+}
+
+function filterCustomers(v){
+  var filtered=customers.filter(c=>c.name.toLowerCase().includes(v.toLowerCase())||c.company.toLowerCase().includes(v.toLowerCase())||c.email.toLowerCase().includes(v.toLowerCase()));
+  document.getElementById('customers-tbody').innerHTML=renderCustomerRows(filtered);
+}
+
+function openAddCustomerModal(){
+  openModal(`
+    <div class="modal-header">
+      <h3>Add New Customer</h3>
+      <button class="btn-icon" onclick="closeModal()">✕</button>
+    </div>
+    <div class="form-grid">
+      <div class="form-row"><label class="form-label">Full Name</label><input type="text" placeholder="Customer name"></div>
+      <div class="form-row"><label class="form-label">Company</label><input type="text" placeholder="Company name"></div>
+      <div class="form-row"><label class="form-label">Email</label><input type="email" placeholder="email@company.com"></div>
+      <div class="form-row"><label class="form-label">Phone</label><input type="text" placeholder="08X-XXX-XXXX"></div>
+    </div>
+    <div class="form-row"><label class="form-label">Address</label><textarea rows="2" placeholder="Full address"></textarea></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px">
+      <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="closeModal();showNotif('✓ Customer added successfully')">Save Customer</button>
+    </div>`);
+}
+
+function editCustomer(id){
+  var c=customers.find(x=>x.id===id);
+  openModal(`
+    <div class="modal-header">
+      <h3>Edit Customer</h3>
+      <button class="btn-icon" onclick="closeModal()">✕</button>
+    </div>
+    <div class="form-grid">
+      <div class="form-row"><label class="form-label">Full Name</label><input type="text" value="${c.name}"></div>
+      <div class="form-row"><label class="form-label">Company</label><input type="text" value="${c.company}"></div>
+      <div class="form-row"><label class="form-label">Email</label><input type="email" value="${c.email}"></div>
+      <div class="form-row"><label class="form-label">Phone</label><input type="text" value="${c.phone}"></div>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px">
+      <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="closeModal();showNotif('✓ Customer updated')">Update</button>
+    </div>`);
+}
+
+function deleteCustomer(id){
+  openModal(`
+    <div class="modal-header">
+      <h3>Delete Customer</h3>
+      <button class="btn-icon" onclick="closeModal()">✕</button>
+    </div>
+    <p style="margin-bottom:20px;color:var(--gray-600)">Are you sure you want to delete this customer? This action cannot be undone.</p>
+    <div style="display:flex;gap:8px;justify-content:flex-end">
+      <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-danger" onclick="closeModal();showNotif('✓ Customer deleted')">Delete</button>
+    </div>`,'sm');
+}
+
+// ============ PAGE: PRODUCTS ============
+function renderProducts(){
+  return `
+  <div class="flex items-center justify-between mb-24">
+    <h1>Products</h1>
+    ${currentRole!=='executive'?`<button class="btn btn-primary" onclick="openAddProductModal()"><svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Add Product</button>`:''}
+  </div>
+  <div class="card">
+    <div class="flex items-center gap-12 mb-16">
+      <div class="search-wrap">
+        <span class="search-icon"><svg width="14" height="14" fill="none" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/><path d="m21 21-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <input type="text" placeholder="Search products...">
+      </div>
+      <select style="width:auto">
+        <option>All Categories</option>
+        <option>Hydraulics</option>
+        <option>Electronics</option>
+        <option>Valves</option>
+        <option>Sensors</option>
+        <option>Motors</option>
+      </select>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Stock Qty</th><th>Stock Status</th><th>Actions</th></tr></thead>
+        <tbody>
+          ${products.map(p=>`
+          <tr>
+            <td><div class="flex items-center gap-8">
+              <div class="product-thumb">${p.emoji}</div>
+              <span class="font-medium">${p.name}</span>
+            </div></td>
+            <td><span style="font-size:12px;background:var(--blue-50);color:var(--blue-700);padding:3px 8px;border-radius:20px">${p.category}</span></td>
+            <td class="font-semibold">${fmtBaht(p.price)}</td>
+            <td>${p.stock}</td>
+            <td>${statusBadge(stockStatus(p.stock))}</td>
+            <td><div style="display:flex;gap:4px">
+              ${currentRole!=='executive'?`<button class="btn-icon btn-sm" onclick="editProduct(${p.id})" title="Edit"><svg width="13" height="13" fill="none" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+              <button class="btn-icon btn-sm" style="color:var(--red-500)"><svg width="13" height="13" fill="none" viewBox="0 0 24 24"><polyline points="3,6 5,6 21,6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M19 6l-1 14H6L5 6M10 11v6M14 11v6M9 6V4h6v2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`:'<span class="text-muted text-xs">View only</span>'}
+            </div></td>
+          </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>
+    <div class="flex items-center justify-between mt-16">
+      <p class="text-sm text-muted">${products.length} products total</p>
+      <div class="pagination">
+        <button class="page-btn active">1</button>
+        <button class="page-btn">2</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function openAddProductModal(){
+  openModal(`
+    <div class="modal-header">
+      <h3>Add New Product</h3>
+      <button class="btn-icon" onclick="closeModal()">✕</button>
+    </div>
+    <div class="form-row"><label class="form-label">Product Name</label><input type="text" placeholder="Enter product name"></div>
+    <div class="form-grid">
+      <div class="form-row"><label class="form-label">Category</label>
+        <select><option>Hydraulics</option><option>Electronics</option><option>Valves</option><option>Sensors</option><option>Motors</option></select>
+      </div>
+      <div class="form-row"><label class="form-label">Price (฿)</label><input type="number" placeholder="0"></div>
+      <div class="form-row"><label class="form-label">Stock Quantity</label><input type="number" placeholder="0"></div>
+      <div class="form-row"><label class="form-label">Unit</label><input type="text" placeholder="pcs / set / kg"></div>
+    </div>
+    <div class="form-row"><label class="form-label">Description</label><textarea rows="2" placeholder="Product description"></textarea></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px">
+      <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="closeModal();showNotif('✓ Product added successfully')">Save Product</button>
+    </div>`);
+}
+
+function editProduct(id){
+  var p=products.find(x=>x.id===id);
+  openModal(`
+    <div class="modal-header">
+      <h3>Edit Product</h3>
+      <button class="btn-icon" onclick="closeModal()">✕</button>
+    </div>
+    <div class="form-row"><label class="form-label">Product Name</label><input type="text" value="${p.name}"></div>
+    <div class="form-grid">
+      <div class="form-row"><label class="form-label">Category</label>
+        <select><option>${p.category}</option><option>Hydraulics</option><option>Electronics</option></select>
+      </div>
+      <div class="form-row"><label class="form-label">Price (฿)</label><input type="number" value="${p.price}"></div>
+      <div class="form-row"><label class="form-label">Stock Qty</label><input type="number" value="${p.stock}"></div>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px">
+      <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="closeModal();showNotif('✓ Product updated')">Update</button>
+    </div>`);
+}
+
+// ============ PAGE: QUOTATIONS ============
+var quotTab='list';
+function renderQuotations(){
+  if(quotTab==='list') return renderQuotationList();
+  return renderCreateQuotation();
+}
+
+function renderQuotationList(){
+  return `
+  <div class="flex items-center justify-between mb-16">
+    <h1>Quotations</h1>
+  </div>
+  <div class="tabs">
+    <button class="tab active" onclick="quotTab='list';navigate('quotations')">Quotation List</button>
+    ${currentRole!=='executive'?`<button class="tab" onclick="quotTab='create';navigate('quotations')">+ Create Quotation</button>`:''}
+  </div>
+  <div class="card">
+    <div class="flex items-center gap-12 mb-16">
+      <div class="search-wrap">
+        <span class="search-icon"><svg width="14" height="14" fill="none" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/><path d="m21 21-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <input type="text" placeholder="Search by ID or customer...">
+      </div>
+      <select style="width:auto">
+        <option>All Status</option>
+        <option>Draft</option>
+        <option>Pending</option>
+        <option>Approved</option>
+        <option>Rejected</option>
+      </select>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Quotation ID</th><th>Customer</th><th>Date</th><th>Status</th><th>Total Price</th><th>Actions</th></tr></thead>
+        <tbody>
+          ${quotations.map(q=>`
+          <tr>
+            <td><span style="font-family:var(--mono);font-size:12px;color:var(--blue-600)">${q.id}</span></td>
+            <td>${q.customer}</td>
+            <td>${q.date}</td>
+            <td>${statusBadge(q.status)}</td>
+            <td class="font-semibold">${fmtBaht(q.total)}</td>
+            <td><div style="display:flex;gap:4px">
+              <button class="btn-icon btn-sm" onclick="viewQuotation('${q.id}')" title="View"><svg width="13" height="13" fill="none" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/></svg></button>
+              ${currentRole!=='executive'&&q.status==='draft'?`<button class="btn-icon btn-sm" title="Send for approval" onclick="sendForApproval('${q.id}')"><svg width="13" height="13" fill="none" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><polygon points="22,2 15,22 11,13 2,9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`:''}
+            </div></td>
+          </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>
+  </div>`;
+}
+
+function renderCreateQuotation(){
+  return `
+  <div class="flex items-center justify-between mb-16">
+    <h1>Create Quotation</h1>
+  </div>
+  <div class="tabs">
+    <button class="tab" onclick="quotTab='list';navigate('quotations')">Quotation List</button>
+    <button class="tab active">+ Create Quotation</button>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <h3 style="margin-bottom:16px">Quotation Details</h3>
+      <div class="form-grid">
+        <div class="form-row"><label class="form-label">Quotation ID</label><input type="text" value="QT-2024-007" readonly style="background:var(--gray-50)"></div>
+        <div class="form-row"><label class="form-label">Date</label><input type="text" value="2024-02-14"></div>
+      </div>
+      <div class="form-row"><label class="form-label">Customer</label>
+        <select><option value="">-- Select Customer --</option>${customers.map(c=>`<option>${c.name} — ${c.company}</option>`).join('')}</select>
+      </div>
+      <div class="form-row"><label class="form-label">Valid Until</label><input type="text" value="2024-03-14"></div>
+      <div class="form-row"><label class="form-label">Notes</label><textarea rows="2" placeholder="Additional notes..."></textarea></div>
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom:16px">Order Summary</h3>
+      <div id="qt-items">
+        <div style="border:1px solid var(--gray-200);border-radius:8px;padding:12px;margin-bottom:8px">
+          <div class="flex items-center justify-between mb-8">
+            <span class="text-sm font-medium">Item 1</span>
+            <button class="btn-icon" style="width:22px;height:22px;font-size:14px;color:var(--red-500)">✕</button>
+          </div>
+          <div class="form-row"><label class="form-label">Product</label>
+            <select><option>-- Select Product --</option>${products.map(p=>`<option>${p.name} — ${fmtBaht(p.price)}</option>`).join('')}</select>
+          </div>
+          <div class="form-grid" style="margin-top:8px">
+            <div class="form-row"><label class="form-label">Qty</label><input type="number" value="1" min="1"></div>
+            <div class="form-row"><label class="form-label">Unit Price</label><input type="number" value="0"></div>
+          </div>
+        </div>
+      </div>
+      <button class="btn btn-secondary btn-sm" style="width:100%;justify-content:center;margin-bottom:16px">+ Add Product Item</button>
+      <div style="border-top:1px solid var(--gray-200);padding-top:12px">
+        <div class="flex justify-between text-sm mb-4"><span class="text-muted">Subtotal</span><span>฿0.00</span></div>
+        <div class="flex justify-between text-sm mb-4"><span class="text-muted">VAT 7%</span><span>฿0.00</span></div>
+        <div class="flex justify-between font-semibold mt-8" style="font-size:15px;border-top:2px solid var(--gray-900);padding-top:8px"><span>Grand Total</span><span style="color:var(--blue-700)">฿0.00</span></div>
+      </div>
+    </div>
+  </div>
+  <div style="display:flex;gap:8px;margin-top:16px">
+    <button class="btn btn-secondary" onclick="quotTab='list';navigate('quotations')">Cancel</button>
+    <button class="btn btn-secondary" onclick="closeModal();showNotif('✓ Quotation saved as Draft')">Save as Draft</button>
+    <button class="btn btn-primary" onclick="closeModal();showNotif('✓ Quotation sent for approval')">
+      <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><polygon points="22,2 15,22 11,13 2,9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Send for Approval
+    </button>
+  </div>`;
+}
+
+function viewQuotation(id){
+  var q=quotations.find(x=>x.id===id);
+  openModal(`
+    <div class="modal-header">
+      <h3>Quotation ${q.id}</h3>
+      <button class="btn-icon" onclick="closeModal()">✕</button>
+    </div>
+    <div class="flex justify-between mb-16">
+      <div><p class="text-muted text-xs">Customer</p><p class="font-semibold">${q.customer}</p></div>
+      <div class="text-right"><p class="text-muted text-xs">Status</p>${statusBadge(q.status)}</div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Product</th><th>Qty</th><th>Price</th><th>Total</th></tr></thead>
+        <tbody>${q.items.map(item=>`<tr>
+          <td>${item.product}</td>
+          <td>${item.qty}</td>
+          <td>${fmtBaht(item.price)}</td>
+          <td>${fmtBaht(item.qty*item.price)}</td>
+        </tr>`).join('')}</tbody>
+      </table>
+    </div>
+    <div style="border-top:1px solid var(--gray-200);padding-top:12px;margin-top:12px">
+      <div class="flex justify-between text-sm mb-4"><span class="text-muted">Subtotal</span><span>${fmtBaht(q.total)}</span></div>
+      <div class="flex justify-between text-sm mb-4"><span class="text-muted">VAT 7%</span><span>${fmtBaht(Math.round(q.total*0.07))}</span></div>
+      <div class="flex justify-between font-semibold mt-8"><span>Grand Total</span><span style="color:var(--blue-700)">${fmtBaht(Math.round(q.total*1.07))}</span></div>
+    </div>
+    <div style="display:flex;justify-content:flex-end;margin-top:16px">
+      <button class="btn btn-secondary" onclick="closeModal()">Close</button>
+    </div>`,'lg');
+}
+
+function sendForApproval(id){
+  var q=quotations.find(x=>x.id===id);
+  q.status='pending';
+  showNotif('✓ Quotation sent for approval');
+  navigate('quotations');
+}
+
+// ============ PAGE: APPROVAL ============
+function renderApproval(){
+  var pending=quotations.filter(q=>q.status==='pending');
+  var history=quotations.filter(q=>q.status==='approved'||q.status==='rejected');
+  return `
+  <div class="flex items-center justify-between mb-24">
+    <div>
+      <h1>Quotation Approval</h1>
+      <p class="text-muted text-sm mt-4">${pending.length} quotation(s) awaiting your review</p>
+    </div>
+  </div>
+  ${pending.length===0?`<div class="card"><div class="empty-state"><svg width="48" height="48" fill="none" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" stroke-width="1.5"/></svg><p class="font-medium">No pending approvals</p><p class="text-muted text-sm">All quotations have been reviewed</p></div></div>`:
+  pending.map(q=>`
+  <div class="approval-card">
+    <div class="flex items-center justify-between mb-8">
+      <div>
+        <span style="font-family:var(--mono);font-size:13px;font-weight:600;color:var(--blue-600)">${q.id}</span>
+        ${statusBadge(q.status)}
+      </div>
+      <span class="text-muted text-sm">${q.date}</span>
+    </div>
+    <div class="flex gap-16 mb-12">
+      <div><p class="text-xs text-muted">Customer</p><p class="font-medium text-sm">${q.customer}</p></div>
+      <div><p class="text-xs text-muted">Items</p><p class="font-medium text-sm">${q.items.length} item(s)</p></div>
+      <div><p class="text-xs text-muted">Total Amount</p><p class="font-semibold text-sm" style="color:var(--blue-700)">${fmtBaht(q.total)}</p></div>
+    </div>
+    <div style="background:var(--gray-50);border-radius:8px;padding:10px;margin-bottom:12px">
+      ${q.items.map(item=>`<div class="flex justify-between text-sm mb-4"><span>${item.product} × ${item.qty}</span><span>${fmtBaht(item.qty*item.price)}</span></div>`).join('')}
+    </div>
+    <div class="action-row">
+      <button class="btn btn-secondary btn-sm" onclick="viewQuotation('${q.id}')">View Details</button>
+      <button class="btn btn-danger btn-sm" onclick="rejectQuot('${q.id}')">✕ Reject</button>
+      <button class="btn btn-success btn-sm" onclick="approveQuot('${q.id}')">✓ Approve</button>
+    </div>
+  </div>`).join('')}
+  <div class="card mt-24">
+    <h3 style="margin-bottom:16px">Approval History</h3>
+    ${history.map(q=>`
+    <div class="timeline-item">
+      <div class="timeline-dot" style="background:${q.status==='approved'?'var(--green-500)':'var(--red-500)'}"></div>
+      <div>
+        <div class="flex items-center gap-8">
+          <span style="font-family:var(--mono);font-size:12px">${q.id}</span>
+          ${statusBadge(q.status)}
+        </div>
+        <p class="text-sm text-muted mt-4">${q.customer} — ${fmtBaht(q.total)} — ${q.date}</p>
+      </div>
+    </div>`).join('')}
+  </div>`;
+}
+
+function approveQuot(id){
+  var q=quotations.find(x=>x.id===id);
+  q.status='approved';
+  showNotif('✓ Quotation approved');
+  navigate('approval');
+}
+
+function rejectQuot(id){
+  openModal(`
+    <div class="modal-header">
+      <h3>Reject Quotation</h3>
+      <button class="btn-icon" onclick="closeModal()">✕</button>
+    </div>
+    <div class="form-row"><label class="form-label">Reason for Rejection</label>
+      <textarea rows="3" placeholder="Enter reason..."></textarea>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px">
+      <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-danger" onclick="doReject('${id}')">Reject Quotation</button>
+    </div>`,'sm');
+}
+
+function doReject(id){
+  var q=quotations.find(x=>x.id===id);
+  q.status='rejected';
+  closeModal();
+  showNotif('Quotation rejected');
+  navigate('approval');
+}
+
+// ============ PAGE: ORDERS ============
+var ordTab='list';
+function renderOrders(){
+  if(ordTab==='create') return renderCreateOrder();
+  return renderOrderList();
+}
+
+function renderOrderList(){
+  return `
+  <div class="flex items-center justify-between mb-16">
+    <h1>Orders</h1>
+  </div>
+  <div class="tabs">
+    <button class="tab active" onclick="ordTab='list';navigate('orders')">Order List</button>
+    ${currentRole!=='executive'?`<button class="tab" onclick="ordTab='create';navigate('orders')">+ Create Order</button>`:''}
+  </div>
+  <div class="card">
+    <div class="flex items-center gap-12 mb-16">
+      <div class="search-wrap">
+        <span class="search-icon"><svg width="14" height="14" fill="none" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/><path d="m21 21-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <input type="text" placeholder="Search orders...">
+      </div>
+      <select style="width:auto">
+        <option>All Status</option>
+        <option>Processing</option>
+        <option>Completed</option>
+        <option>Cancelled</option>
+      </select>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Order ID</th><th>Customer</th><th>Date</th><th>Status</th><th>Total</th><th>Source</th><th>Actions</th></tr></thead>
+        <tbody>
+          ${orders.map(o=>`
+          <tr>
+            <td><span style="font-family:var(--mono);font-size:12px;color:var(--blue-600)">${o.id}</span></td>
+            <td>${o.customer}</td>
+            <td>${o.date}</td>
+            <td>${statusBadge(o.status)}</td>
+            <td class="font-semibold">${fmtBaht(o.total)}</td>
+            <td>${o.quotationId?`<span style="font-family:var(--mono);font-size:11px;color:var(--gray-400)">${o.quotationId}</span>`:'<span class="text-muted text-xs">Direct order</span>'}</td>
+            <td><button class="btn-icon btn-sm"><svg width="13" height="13" fill="none" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/></svg></button></td>
+          </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>
+    <div class="flex items-center justify-between mt-16">
+      <p class="text-sm text-muted">${orders.length} orders total — Total revenue: <strong>${fmtBaht(orders.reduce((s,o)=>s+o.total,0))}</strong></p>
+      <div class="pagination">
+        <button class="page-btn active">1</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderCreateOrder(){
+  var approvedQts=quotations.filter(q=>q.status==='approved');
+  return `
+  <div class="flex items-center justify-between mb-16">
+    <h1>Create Order</h1>
+  </div>
+  <div class="tabs">
+    <button class="tab" onclick="ordTab='list';navigate('orders')">Order List</button>
+    <button class="tab active">+ Create Order</button>
+  </div>
+  <div class="grid-2">
+    <div>
+      <div class="card mb-16">
+        <h3 style="margin-bottom:16px">From Approved Quotation</h3>
+        <div class="form-row"><label class="form-label">Select Quotation</label>
+          <select>
+            <option value="">-- Select Approved Quotation --</option>
+            ${approvedQts.map(q=>`<option>${q.id} — ${q.customer} (${fmtBaht(q.total)})</option>`).join('')}
+          </select>
+        </div>
+        <p class="text-xs text-muted mt-8">Select an approved quotation to auto-fill order details</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:16px">Or Create Direct Order</h3>
+        <div class="form-row"><label class="form-label">Customer</label>
+          <select><option>-- Select Customer --</option>${customers.map(c=>`<option>${c.name} — ${c.company}</option>`).join('')}</select>
+        </div>
+        <div class="form-row"><label class="form-label">Order Date</label><input type="text" value="2024-02-14"></div>
+        <div class="form-row"><label class="form-label">Delivery Date</label><input type="text" value="2024-02-21"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom:16px">Order Summary</h3>
+      <div style="border:1px dashed var(--gray-300);border-radius:8px;padding:20px;text-align:center;color:var(--gray-400);margin-bottom:16px">
+        <p>Select a quotation or add items manually</p>
+      </div>
+      <div style="border-top:1px solid var(--gray-200);padding-top:12px">
+        <div class="flex justify-between text-sm mb-4"><span class="text-muted">Subtotal</span><span>฿0.00</span></div>
+        <div class="flex justify-between text-sm mb-4"><span class="text-muted">VAT 7%</span><span>฿0.00</span></div>
+        <div class="flex justify-between font-semibold mt-8" style="font-size:15px"><span>Grand Total</span><span style="color:var(--blue-700)">฿0.00</span></div>
+      </div>
+    </div>
+  </div>
+  <div style="display:flex;gap:8px;margin-top:16px">
+    <button class="btn btn-secondary" onclick="ordTab='list';navigate('orders')">Cancel</button>
+    <button class="btn btn-primary" onclick="showNotif('✓ Order created successfully');ordTab='list';navigate('orders')">
+      <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      Save Order
+    </button>
+  </div>`;
+}
+
+// ============ PAGE: REPORTS ============
+function renderReports(){
+  var totalRev=salesData.reduce((s,d)=>s+d.revenue,0);
+  var totalOrd=salesData.reduce((s,d)=>s+d.orders,0);
+  return `
+  <div class="flex items-center justify-between mb-16">
+    <h1>Reports & Analytics</h1>
+  </div>
+  <div class="filter-bar">
+    <select style="width:auto"><option>Jan – Jun 2024</option><option>2023 Full Year</option><option>Q1 2024</option></select>
+    <select style="width:auto"><option>All Customers</option>${customers.map(c=>`<option>${c.name}</option>`).join('')}</select>
+    <button class="btn btn-secondary btn-sm">
+      <svg width="13" height="13" fill="none" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Export
+    </button>
+  </div>
+  <div class="grid-4 mb-24">
+    <div class="stat-card">
+      <span class="label">Total Revenue</span>
+      <div class="value" style="font-size:22px">${fmtBaht(totalRev)}</div>
+      <div class="change" style="color:var(--green-600)">↑ 18.2% vs last period</div>
+    </div>
+    <div class="stat-card">
+      <span class="label">Total Orders</span>
+      <div class="value" style="font-size:22px">${totalOrd}</div>
+      <div class="change" style="color:var(--green-600)">↑ 12 new orders</div>
+    </div>
+    <div class="stat-card">
+      <span class="label">Avg Order Value</span>
+      <div class="value" style="font-size:22px">${fmtBaht(Math.round(totalRev/totalOrd))}</div>
+      <div class="change" style="color:var(--blue-600)">Healthy AOV</div>
+    </div>
+    <div class="stat-card">
+      <span class="label">Approval Rate</span>
+      <div class="value" style="font-size:22px">${Math.round(quotations.filter(q=>q.status==='approved').length/quotations.length*100)}%</div>
+      <div class="change" style="color:var(--green-600)">↑ 5% improvement</div>
+    </div>
+  </div>
+  <div class="grid-2 mb-24">
+    <div class="card">
+      <h3 style="margin-bottom:16px">Sales Revenue by Month</h3>
+      <div id="chart-revenue-report" style="height:180px"></div>
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom:16px">Top Selling Products</h3>
+      ${products.slice(0,5).map((p,i)=>{
+        var pct=[72,58,45,38,22][i];
+        return `<div style="margin-bottom:12px">
+          <div class="flex justify-between text-sm mb-4">
+            <span>${p.name.substring(0,32)}...</span>
+            <span class="font-medium">${pct}%</span>
+          </div>
+          <div style="height:6px;background:var(--gray-100);border-radius:3px">
+            <div style="height:6px;background:var(--blue-500);border-radius:3px;width:${pct}%"></div>
+          </div>
+        </div>`;
+      }).join('')}
+    </div>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <h3 style="margin-bottom:16px">Quotation Statistics</h3>
+      <div class="grid-2" style="gap:12px">
+        ${[['Total','6','var(--gray-700)'],['Approved','2','var(--green-600)'],['Pending','2','var(--yellow-600)'],['Rejected','1','var(--red-600)']].map(([l,v,c])=>`
+        <div style="background:var(--gray-50);border-radius:8px;padding:12px;text-align:center">
+          <p style="font-size:22px;font-weight:700;color:${c}">${v}</p>
+          <p class="text-xs text-muted">${l}</p>
+        </div>`).join('')}
+      </div>
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom:16px">Order Statistics</h3>
+      <div class="grid-2" style="gap:12px">
+        ${[['Total','5','var(--gray-700)'],['Completed','2','var(--green-600)'],['Processing','2','var(--blue-600)'],['Cancelled','1','var(--red-600)']].map(([l,v,c])=>`
+        <div style="background:var(--gray-50);border-radius:8px;padding:12px;text-align:center">
+          <p style="font-size:22px;font-weight:700;color:${c}">${v}</p>
+          <p class="text-xs text-muted">${l}</p>
+        </div>`).join('')}
+      </div>
+    </div>
+  </div>`;
+}
+
+// ============ PAGE: USERS ============
+function renderUsers(){
+  return `
+  <div class="flex items-center justify-between mb-24">
+    <h1>User Management</h1>
+    <button class="btn btn-primary" onclick="openAddUserModal()">
+      <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      Add User
+    </button>
+  </div>
+  <div class="card">
+    <div class="flex items-center gap-12 mb-16">
+      <div class="search-wrap">
+        <span class="search-icon"><svg width="14" height="14" fill="none" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/><path d="m21 21-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <input type="text" placeholder="Search users...">
+      </div>
+      <select style="width:auto">
+        <option>All Roles</option>
+        <option>Admin</option>
+        <option>Manager</option>
+        <option>Sales</option>
+        <option>Executive</option>
+      </select>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>User</th><th>Email</th><th>Role</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody>
+          ${users.map((u,i)=>{
+            var col=avatarColors(i);
+            return `<tr>
+              <td><div class="flex items-center gap-8">
+                <div class="avatar" style="background:${col[0]};color:${col[1]}">${getInitials(u.name)}</div>
+                <span class="font-medium">${u.name}</span>
+              </div></td>
+              <td class="text-muted">${u.email}</td>
+              <td>${statusBadge(u.role)}</td>
+              <td>${statusBadge(u.status)}</td>
+              <td><div style="display:flex;gap:4px">
+                <button class="btn-icon btn-sm" onclick="editUser(${u.id})" title="Edit"><svg width="13" height="13" fill="none" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+                <button class="btn-icon btn-sm" title="${u.status==='active'?'Disable':'Enable'}" onclick="showNotif('✓ User ${u.status==='active'?'disabled':'enabled'}')">
+                  <svg width="13" height="13" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><path d="M10 15l5-3-5-3v6z" stroke="${u.status==='active'?'currentColor':'var(--red-500)'}" stroke-width="2" fill="${u.status==='active'?'none':'var(--red-100)'}"/></svg>
+                </button>
+              </div></td>
+            </tr>`;
+          }).join('')}
+        </tbody>
+      </table>
+    </div>
+    <div class="flex items-center justify-between mt-16">
+      <p class="text-sm text-muted">${users.length} users registered</p>
+      <div style="background:var(--blue-50);border-radius:6px;padding:6px 12px;font-size:12px;color:var(--blue-700)">
+        <strong>${users.filter(u=>u.status==='active').length}</strong> active users
+      </div>
+    </div>
+  </div>`;
+}
+
+function openAddUserModal(){
+  openModal(`
+    <div class="modal-header">
+      <h3>Add New User</h3>
+      <button class="btn-icon" onclick="closeModal()">✕</button>
+    </div>
+    <div class="form-grid">
+      <div class="form-row"><label class="form-label">Full Name</label><input type="text" placeholder="User full name"></div>
+      <div class="form-row"><label class="form-label">Email</label><input type="email" placeholder="user@zuugroup.co.th"></div>
+      <div class="form-row"><label class="form-label">Role</label>
+        <select><option>Sales</option><option>Manager</option><option>Executive</option><option>Admin</option></select>
+      </div>
+      <div class="form-row"><label class="form-label">Status</label>
+        <select><option>Active</option><option>Inactive</option></select>
+      </div>
+    </div>
+    <div class="form-row"><label class="form-label">Temporary Password</label><input type="password" placeholder="Min 8 characters"></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px">
+      <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="closeModal();showNotif('✓ User created successfully')">Create User</button>
+    </div>`);
+}
+
+function editUser(id){
+  var u=users.find(x=>x.id===id);
+  openModal(`
+    <div class="modal-header">
+      <h3>Edit User</h3>
+      <button class="btn-icon" onclick="closeModal()">✕</button>
+    </div>
+    <div class="form-grid">
+      <div class="form-row"><label class="form-label">Full Name</label><input type="text" value="${u.name}"></div>
+      <div class="form-row"><label class="form-label">Email</label><input type="email" value="${u.email}"></div>
+      <div class="form-row"><label class="form-label">Role</label>
+        <select><option selected>${u.role.charAt(0).toUpperCase()+u.role.slice(1)}</option><option>Sales</option><option>Manager</option><option>Executive</option><option>Admin</option></select>
+      </div>
+      <div class="form-row"><label class="form-label">Status</label>
+        <select><option>${u.status==='active'?'Active':'Inactive'}</option><option>${u.status==='active'?'Inactive':'Active'}</option></select>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px">
+      <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="closeModal();showNotif('✓ User updated')">Update</button>
+    </div>`);
+}
+
+// ============ CHARTS ============
+function drawCharts(page){
+  setTimeout(()=>{
+    if(page==='dashboard'){
+      drawBarChart('chart-revenue',salesData,'revenue');
+      drawDonutChart('chart-donut');
+    }
+    if(page==='reports'){
+      drawBarChart('chart-revenue-report',salesData,'revenue');
+    }
+  },50);
+}
+
+function drawBarChart(id, data, key){
+  var el=document.getElementById(id);
+  if(!el)return;
+  var max=Math.max(...data.map(d=>d[key]));
+  var h=el.offsetHeight||180;
+  var barW=Math.floor((el.offsetWidth||300-40)/data.length)-8;
+  var html=`<div style="display:flex;align-items:flex-end;height:${h-28}px;gap:8px;padding:0 4px">`;
+  data.forEach(d=>{
+    var pct=(d[key]/max)*100;
+    html+=`<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px">
+      <div style="font-size:10px;color:var(--gray-400)">${key==='revenue'?'฿'+(d[key]/1000).toFixed(0)+'k':d[key]}</div>
+      <div style="width:100%;background:var(--blue-500);border-radius:4px 4px 0 0;height:${pct}%;min-height:4px;transition:height 0.5s;cursor:pointer" 
+           onmouseenter="this.style.background='var(--blue-600)'" 
+           onmouseleave="this.style.background='var(--blue-500)'"></div>
+    </div>`;
+  });
+  html+=`</div><div style="display:flex;gap:8px;padding:0 4px">`;
+  data.forEach(d=>{
+    html+=`<div style="flex:1;text-align:center;font-size:11px;color:var(--gray-400);margin-top:4px">${d.month}</div>`;
+  });
+  html+=`</div>`;
+  el.innerHTML=html;
+}
+
+function drawDonutChart(id){
+  var el=document.getElementById(id);
+  if(!el)return;
+  var data=[
+    {v:quotations.filter(q=>q.status==='approved').length,c:'#22C55E'},
+    {v:quotations.filter(q=>q.status==='pending').length,c:'#EAB308'},
+    {v:quotations.filter(q=>q.status==='draft').length,c:'#9CA3AF'},
+    {v:quotations.filter(q=>q.status==='rejected').length,c:'#EF4444'},
+  ];
+  var total=data.reduce((s,d)=>s+d.v,0);
+  var r=45,cx=60,cy=60,sw=18;
+  var svg=`<svg width="120" height="120" viewBox="0 0 120 120">`;
+  var offset=0;
+  data.forEach(d=>{
+    if(d.v===0)return;
+    var pct=d.v/total;
+    var angle=pct*2*Math.PI;
+    var x1=cx+r*Math.sin(offset);
+    var y1=cy-r*Math.cos(offset);
+    offset+=angle;
+    var x2=cx+r*Math.sin(offset);
+    var y2=cy-r*Math.cos(offset);
+    var large=pct>0.5?1:0;
+    svg+=`<path d="M${cx},${cy} L${x1.toFixed(1)},${y1.toFixed(1)} A${r},${r} 0 ${large},1 ${x2.toFixed(1)},${y2.toFixed(1)} Z" fill="${d.c}" opacity="0.9"/>`;
+  });
+  svg+=`<circle cx="${cx}" cy="${cy}" r="${r-sw}" fill="white"/>`;
+  svg+=`<text x="${cx}" y="${cy}" text-anchor="middle" dominant-baseline="central" style="font-size:16px;font-weight:700;fill:var(--gray-800)">${total}</text>`;
+  svg+=`<text x="${cx}" y="${cy+14}" text-anchor="middle" style="font-size:9px;fill:var(--gray-400)">total</text>`;
+  svg+=`</svg>`;
+  el.innerHTML=svg;
+}
+</script>
